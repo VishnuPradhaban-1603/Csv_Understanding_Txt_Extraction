@@ -1,0 +1,69 @@
+city,state,county,state_abb,country_abb
+New York,New York,New York,NY,US
+San Francisco,California,San Francisco,CA,US
+Mountain View,California,Santa Clara,CA,US
+Seattle,Washington,King,WA,US
+Chicago,Illinois,Cook,IL,US
+Boston,Massachusetts,Suffolk,MA,US
+Atlanta,Georgia,Fulton,GA,US
+Dallas,Texas,Dallas,TX,US
+Houston,Texas,Harris,TX,US
+Miami,Florida,Miami-Dade,FL,US
+Los Angeles,California,Los Angeles,CA,US
+Philadelphia,Pennsylvania,Philadelphia,PA,US
+Washington,District of Columbia,,DC,US
+Portland,Oregon,Multnomah,OR,US
+Denver,Colorado,Denver,CO,US
+Phoenix,Arizona,Maricopa,AZ,US
+Las Vegas,Nevada,Clark,NV,US
+Austin,Texas,Travis,TX,US
+Nashville,Tennessee,Davidson,TN,US
+Charlotte,North Carolina,Mecklenburg,NC,US
+San Jose,California,Santa Clara,CA,US
+San Diego,California,San Diego,CA,US
+Orlando,Florida,Orange,FL,US
+Baltimore,Maryland,Baltimore,MD,US
+Detroit,Michigan,Wayne,MI,US
+Cleveland,Ohio,Cuyahoga,OH,US
+Minneapolis,Minnesota,Hennepin,MN,US
+Indianapolis,Indiana,Marion,IN,US
+Salt Lake City,Utah,Salt Lake,UT,US
+Kansas City,Missouri,Jackson,MO,US
+Raleigh,North Carolina,Wake,NC,US
+Tampa,Florida,Hillsborough,FL,US
+Columbus,Ohio,Franklin,OH,US
+San Antonio,Texas,Bexar,TX,US
+Sacramento,California,Sacramento,CA,US
+Pittsburgh,Pennsylvania,Allegheny,PA,US
+Cincinnati,Ohio,Hamilton,OH,US
+Milwaukee,Wisconsin,Milwaukee,WI,US
+St. Louis,Missouri,St. Louis,MO,US
+Providence,Rhode Island,Providence,RI,US
+Buffalo,New York,Erie,NY,US
+Richmond,Virginia,Richmond,VA,US
+Albany,New York,Albany,NY,US
+Hartford,Connecticut,Hartford,CT,US
+Birmingham,Alabama,Jefferson,AL,US
+Rochester,New York,Monroe,NY,US
+Madison,Wisconsin,Dane,WI,US
+New Orleans,Louisiana,Orleans,LA,US
+Anchorage,Alaska,Anchorage,AK,US
+Honolulu,Hawaii,Honolulu,HI,US
+London,,,,UK
+Paris,France,,,FR
+Berlin,,,,DE
+Toronto,Ontario,,,CA
+Vancouver,British Columbia,,,CA
+Sydney,New South Wales,,,AU
+Melbourne,Victoria,,,AU
+Tokyo,,,,JP
+Beijing,,,,CN
+Shanghai,,,,CN
+Hong Kong,,,,HK
+Singapore,,,,SG
+Seoul,,,,KR
+Helsinki,Uusimaa,,,FI
+Stockholm,,,,SE
+Dublin,,,,IE
+Zurich,,,,CH
+Amsterdam,,,,NL
