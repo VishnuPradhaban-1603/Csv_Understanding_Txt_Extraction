@@ -1,111 +1,115 @@
-csv Doc Understanding Automation
+# Vendor Name Extractor
 
-Author: Vishnu 
-Version: v1.0.0
-Release: July 2025
+Turn messy card transaction descriptions into clean vendor names, ready for
+account reconciliation.
 
-⸻
+| Description | Vendor |
+|---|---|
+| `TST* SAMS GRILL & SESAN FRANCISCO       CA` | SAMS GRILL & SEAFOOD |
+| `AMZN Mktp US*U88QF0NH3 AM AMZN.COM/BILLWA` | AMAZON |
+| `SQ *BLUE BOTTLE COFFEE SAN FRANCISCO CA` | BLUE BOTTLE COFFEE |
+| `TRADER JOES 552 NEW YORK NY` | TRADER JOES |
 
-What is this automation?
+It reads a CSV and writes a new one with a `Vendor` column next to the
+description. It runs entirely on your computer, so no data is sent anywhere.
 
-This standalone Python automation cleans and extracts vendor names with high accuracy from noisy credit card transaction descriptions using layered regex, CSV-driven location stripping, exact mappings, and structured pattern matching.
+## Setup
 
-It is designed for Account Reconciliation Automation.
+Needs Python 3.9 or newer. Run these from the project folder:
 
-⸻
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-What this automation aims to achieve
-	•	Automate clean vendor extraction from messy card transaction data.
-	•	Remove prefixes, URLs, phone numbers, locations, and noise patterns consistently.
-	•	Use dynamic city, state, and country abbreviation removal.
-	•	Support AR teams by preparing transactions for accurate vendor-based processing.
-	•	Ensure scalability for different clients with consistent output formatting.
+## Run
 
-⸻
+Try the example file:
 
-How to run on your machine
-	1.	Clone or copy the project folder to your machine.
-	2.	Ensure Python 3.8+ is installed.
-	3.	Install required packages using:
+```bash
+python -m vendor_extractor.main examples/transactions.csv
+```
 
+This creates `examples/transactions_with_vendors.csv`. Other options:
 
-    pip install -r requirements.txt
+```bash
+python -m vendor_extractor.main bank.csv result.csv             # choose the output file
+python -m vendor_extractor.main bank.csv --column "Memo"        # choose the description column
+```
 
+Common column names such as `Description`, `Merchant` and `Details` are found
+automatically. Rows without a clear vendor are marked `UNKNOWN` and listed in
+the terminal for you to review.
 
-    4.	Place your input transaction CSV (with a description column) inside the project folder.
-	5.	Run the script using:
+Use it from Python:
 
+```python
+from vendor_extractor.extractor import VendorExtractor
 
-    python vendor_extractor.py path/to/input_transactions.csv
+VendorExtractor().extract("SQ *BLUE BOTTLE COFFEE SAN FRANCISCO CA")  # "BLUE BOTTLE COFFEE"
+```
 
-    	•	loc_ref.csv (containing city, state, and country abbreviations for clean removal)
-	•	Input CSV containing the transaction descriptions
+## How it works
 
-⸻
+Each description goes through these steps until one gives an answer:
 
-Output
-	•	A CSV with all original columns plus a new Vendor column placed next to your description column.
-	•	Logs showing processing summaries and unknown vendors for manual review.
-	•	Prints a table of sample outputs for quick verification.
+1. **Exact match:** look up the whole description in a list of known answers.
+2. **Remove the processor code**, such as `SQ *` (Square) or `TST*` (Toast).
+3. **Known vendor:** check whether it starts with a familiar name, such as `UBER EATS`.
+4. **Remove noise:** links, phone numbers, cities, states and countries.
+5. **Web address:** `stripe.io` becomes `STRIPE`.
+6. **First phrase:** keep the words before a `*`, a number or a two-letter code.
 
-⸻
+## Improve the results
 
-Logging and error handling
-	•	INFO: Shows high-level processing updates and summary statistics.
-	•	WARNING: Highlights transactions where the vendor could not be confidently extracted.
-	•	DEBUG: Available for troubleshooting if needed.
-	•	Gracefully handles missing columns, malformed rows, and empty data.
+- **Add a vendor:** edit `src/vendor_extractor/rules.py`. Put specific patterns above general ones.
+- **Add a city, state or country:** edit `src/vendor_extractor/data/locations.csv`.
 
-⸻
+Then add an example to `tests/test_extractor.py` and run the tests.
 
-Versioning details
+## Known limits
 
-Current Version: v1.0.0
+The rules are guesses, so check important results. Place names and codes are
+removed wherever they appear, even inside a vendor's name:
 
-Format: vMAJOR.MINOR.PATCH
-	•	MAJOR: Breaking changes or architecture changes
-	•	MINOR: New features in a backward-compatible manner
-	•	PATCH: Bug fixes or minor improvements
+| Description | Result |
+|---|---|
+| `CHICAGO PIZZA CHICAGO IL` | PIZZA |
+| `IN-N-OUT BURGER` | -N-OUT |
+| `TOYS R US` | TOYS R |
 
-⸻
+The fix for vendors like these is to add them to `rules.py`.
 
-Branching Strategy
-	•	main: Stable, production-ready code.
-	•	dev: Active development.
-	•	feature/<feature_name>: For new feature enhancements.
-	•	bugfix/<issue_name>: For fixing specific issues.
+## Test
 
-⸻
+```bash
+pytest
+```
 
-Future enhancements
-	•	Integration with Claude API for fallback extraction on smaller files.
-	•	Modularization into structured .py files for maintainability.
-	•	Optional automated email of outputs to AR teams.
-	•	Cloud deployment for clients needing centralized vendor cleaning.
+## Project layout
 
-⸻
+| Path | Contents |
+|---|---|
+| `src/vendor_extractor/main.py` | Command line program |
+| `src/vendor_extractor/extractor.py` | Turns one description into a vendor |
+| `src/vendor_extractor/rules.py` | Prefixes, exact matches and vendor patterns |
+| `src/vendor_extractor/csv_processing.py` | Finds the column and adds `Vendor` |
+| `src/vendor_extractor/data/locations.csv` | Cities, states and countries |
+| `examples/transactions.csv` | Example data |
+| `tests/` | Tests |
 
-Support
+`.gitignore` skips other CSV files, so real transactions aren't committed by accident.
 
-For enhancements, support, or issues:
-	•	Contact Vishnu email.
-	•	Update issues directly in the repository’s tracker for transparency and prioritization.
+## Ideas for later
 
-⸻
+- Use an AI model for descriptions the rules can't solve
+- Email the finished file
 
-Example
+## Branches
 
-Input:
-Description: TST* SAMS GRILL & SESAN FRANCISCO CA
+- `main`: stable code
+- `development`: finished work is merged and tested here first
 
-Output:
-Description: TST* SAMS GRILL & SESAN FRANCISCO CA - SAMS GRILL & SEAFOOD
-
-
-
-
-⸻
-
-This automation saves manual hours and ensures your AR reconciliation processes remain accurate, scalable, and audit-friendly across all Propeller clients.
-
-Any questinos,, DM Vishnu Vishnujordanms24@gmail.com
+Create a branch from `development` for each change and open a pull request into
+`development`. When it is tested, open one from `development` to `main`.
