@@ -1,0 +1,11 @@
+# Real transaction files are private; only the made-up example is shared
+*.csv
+!src/vendor_extractor/data/locations.csv
+!examples/transactions.csv
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+.DS_Store
